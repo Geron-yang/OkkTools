@@ -1,0 +1,4 @@
+LIBRARY OkkMenu
+EXPORTS
+ DllGetClassObject PRIVATE
+ DllCanUnloadNow PRIVATE

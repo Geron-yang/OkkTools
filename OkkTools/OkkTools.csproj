@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <Version>1.1.3</Version>
+    <ApplicationIcon>OkkTools.ico</ApplicationIcon>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup><Content Include="Media\*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>  <ItemGroup><Resource Include="Header.png" /></ItemGroup>
+</Project>
+

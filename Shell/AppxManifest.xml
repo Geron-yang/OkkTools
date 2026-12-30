@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+ xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+ xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
+ xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
+ xmlns:desktop5="http://schemas.microsoft.com/appx/manifest/desktop/windows10/5"
+ xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+ xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+ IgnorableNamespaces="uap uap5 desktop4 desktop5 com rescap">
+ <Identity Name="Geron.OkkTools" Publisher="CN=Okk Tools" Version="1.0.0.0" ProcessorArchitecture="x64"/>
+ <Properties><DisplayName>Okk Tools</DisplayName><PublisherDisplayName>Okk Tools</PublisherDisplayName><Logo>Logo.png</Logo></Properties>
+ <Resources><Resource Language="zh-CN"/></Resources>
+ <Dependencies><TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22000.0" MaxVersionTested="10.0.26100.0"/></Dependencies>
+ <Applications><Application Id="OkkTools" Executable="OkkTools.exe" EntryPoint="Windows.FullTrustApplication">
+  <uap:VisualElements DisplayName="Okk Tools" Description="Okk Tools 视频工具箱" BackgroundColor="transparent" Square150x150Logo="Logo.png" Square44x44Logo="Small.png"/>
+  <Extensions>
+   <com:Extension Category="windows.comServer">
+    <com:ComServer><com:SurrogateServer DisplayName="Okk Tools">
+     <com:Class Id="984AF91E-1632-480C-92EE-35FD15A04A11" Path="OkkMenu.dll" ThreadingModel="STA"/>
+    </com:SurrogateServer></com:ComServer>
+   </com:Extension>
+   <desktop4:Extension Category="windows.fileExplorerContextMenus">
+    <desktop4:FileExplorerContextMenus>
+     <desktop5:ItemType Type="*"><desktop5:Verb Id="OkkTools" Clsid="984AF91E-1632-480C-92EE-35FD15A04A11"/></desktop5:ItemType>
+    </desktop4:FileExplorerContextMenus>
+   </desktop4:Extension>
+  </Extensions>
+ </Application></Applications>
+ <Capabilities><rescap:Capability Name="runFullTrust"/></Capabilities>
+</Package>

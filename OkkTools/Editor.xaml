@@ -1,0 +1,55 @@
+<Window x:Class="OkkTools.Editor" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Width="1140" Height="790" MinWidth="1010" MinHeight="660" WindowStartupLocation="CenterOwner" FontFamily="Microsoft YaHei UI" FontSize="14" Background="{DynamicResource CanvasBrush}" Foreground="{DynamicResource Text}" Loaded="Init" Closing="Leave">
+ <Window.Resources>
+  <Style TargetType="Button" BasedOn="{StaticResource BaseButton}"><Setter Property="Margin" Value="3"/><Setter Property="Padding" Value="10,7"/></Style>
+ </Window.Resources>
+ <DockPanel Margin="20">
+  <TextBlock DockPanel.Dock="Top" Name="TitleText" FontWeight="SemiBold" FontSize="19" TextTrimming="CharacterEllipsis" Margin="2,0,0,14"/>
+  <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+   <Button Name="Save" DockPanel.Dock="Right" Content="导出片段" Click="Export" Background="{DynamicResource Primary}" Foreground="White" Width="122"/>
+   <Button Name="Reveal" DockPanel.Dock="Right" Visibility="Collapsed" Content="查看输出" Click="ShowFolder"/>
+   <TextBox IsReadOnly="True" Name="Message" Background="Transparent" BorderThickness="0" VerticalAlignment="Center" TextWrapping="Wrap" MaxHeight="66" VerticalScrollBarVisibility="Auto"/>
+  </DockPanel>
+  <DockPanel Name="Body">
+   <Border DockPanel.Dock="Right" Name="Sidebar" Width="382" Margin="16,0,0,0" Background="{DynamicResource Panel}" CornerRadius="12" Padding="14">
+    <DockPanel>
+     <StackPanel DockPanel.Dock="Top">
+      <DockPanel><Button DockPanel.Dock="Right" Content="预设管理" Click="PresetsClick" Padding="9,4"/><TextBlock Text="剪切区间" FontWeight="SemiBold" FontSize="17"/></DockPanel>
+      <UniformGrid Columns="2" Margin="0,10,0,0">
+       <TextBox Name="InPoint" Padding="7" Margin="3"/><TextBox Name="OutPoint" Padding="7" Margin="3"/>
+       <Button Content="设为入点" Click="MarkIn"/><Button Content="设为出点" Click="MarkOut"/>
+       <Button Content="＋ 添加片段" Click="Add"/><Button Content="更新选中片段" Click="Update"/>
+      </UniformGrid>
+      <TextBlock Text="导出顺序  ·  可拖动排序" Foreground="{DynamicResource Muted}" Margin="3,12,0,6"/>
+     </StackPanel>
+     <StackPanel DockPanel.Dock="Bottom">
+      <UniformGrid Columns="3"><Button Content="上移" Click="Up"/><Button Content="下移" Click="Down"/><Button Content="删除" Click="Remove"/></UniformGrid>
+      <UniformGrid Columns="2" Margin="0,10,0,0">
+       <ComboBox Name="Mode" Padding="7" Margin="3" SelectionChanged="Explain"><ComboBoxItem>无损剪切</ComboBoxItem><ComboBoxItem>精准剪切</ComboBoxItem></ComboBox>
+       <ComboBox Name="Grouping" Padding="7" Margin="3" SelectedIndex="0"><ComboBoxItem>分别导出</ComboBoxItem><ComboBoxItem>合并导出</ComboBoxItem></ComboBox>
+      </UniformGrid>
+      <TextBlock Name="Note" Foreground="{DynamicResource Warn}" Margin="3,8" TextWrapping="Wrap"/>
+     </StackPanel>
+     <ListBox Name="Clips" FontFamily="Consolas" FontSize="15" BorderBrush="{DynamicResource Line}" SelectionChanged="SelectClip" AllowDrop="True" PreviewMouseLeftButtonDown="DragStart" PreviewMouseMove="DragMoveClip" Drop="DropClip"/>
+    </DockPanel>
+   </Border>
+   <StackPanel DockPanel.Dock="Bottom">
+    <Grid Margin="0,12,0,0" Height="58" ClipToBounds="True">
+     <UniformGrid Columns="9" Name="Strip" Background="#142138" MouseLeftButtonDown="Jump" MouseMove="Sweep" MouseLeftButtonUp="FinishSweep" ToolTip="点击定位，拖动选择入点和出点"/>
+     <Canvas Name="Marks" IsHitTestVisible="False" SizeChanged="ResizeMarks"/>
+    </Grid>
+    <Slider Name="Seek" IsMoveToPointEnabled="True" ValueChanged="Moved" Margin="0,6"/>
+    <WrapPanel>
+     <Button Name="PlayButton" Click="Play" Content="播放" Width="70"/>
+     <Button Content="上一帧" Click="Previous"/><Button Content="下一帧" Click="Next"/>
+     <ComboBox Name="Speed" Padding="5" Margin="4" Width="76" SelectionChanged="SetSpeed"><ComboBoxItem>0.5×</ComboBoxItem><ComboBoxItem>1×</ComboBoxItem><ComboBoxItem>1.5×</ComboBoxItem><ComboBoxItem>2×</ComboBoxItem></ComboBox>
+     <TextBlock Name="Clock" VerticalAlignment="Center" FontFamily="Consolas" Margin="8,0"/>
+    </WrapPanel>
+   </StackPanel>
+   <Border CornerRadius="10" Background="#101826"><Grid>
+    <MediaElement Name="Video" LoadedBehavior="Manual" UnloadedBehavior="Close" ScrubbingEnabled="True" MediaEnded="Ended" MediaFailed="Failed"/>
+    <Image Name="Still" Stretch="Uniform" IsHitTestVisible="False"/>
+   </Grid></Border>
+  </DockPanel>
+ </DockPanel>
+</Window>

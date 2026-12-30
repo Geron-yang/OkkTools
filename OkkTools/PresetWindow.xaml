@@ -1,0 +1,38 @@
+<Window x:Class="OkkTools.PresetWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Okk Tools · 预设管理" Width="815" Height="630" MinWidth="765" MinHeight="570" Background="{DynamicResource CanvasBrush}" Foreground="{DynamicResource Text}" FontFamily="Microsoft YaHei UI" FontSize="14" WindowStartupLocation="CenterOwner">
+ <Window.Resources>
+  <Style TargetType="Button" BasedOn="{StaticResource BaseButton}"><Setter Property="Margin" Value="0,0,7,0"/><Setter Property="Padding" Value="13,8"/></Style>
+ </Window.Resources>
+ <DockPanel Margin="24">
+  <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+   <ComboBox Name="Mode" DockPanel.Dock="Right" Width="190" Padding="9" SelectionChanged="Changed" DisplayMemberPath="Value" SelectedValuePath="Key"/>
+   <TextBlock Text="预设管理" FontWeight="SemiBold" FontSize="23"/>
+  </DockPanel>
+  <StackPanel DockPanel.Dock="Bottom">
+   <TextBlock Name="Rule" Foreground="{DynamicResource Muted}" Margin="0,12" TextWrapping="Wrap"/>
+   <WrapPanel>
+    <Button Content="设为固定默认" Click="Pin" Name="SetDefault"/>
+    <Button Content="恢复上次记忆" Click="Unpin"/>
+    <Button Content="复制给右键" Name="UseQuick" Click="Quick"/>
+    <Button Content="删除" Name="Delete" Click="Remove"/>
+    <Button Content="应用到当前页" Name="Apply" Background="{DynamicResource Primary}" Foreground="White" Click="Use"/>
+   </WrapPanel>
+   <TextBlock Name="Info" Foreground="{DynamicResource Accent}" TextWrapping="Wrap" Margin="0,12,0,0" MinHeight="36"/>
+  </StackPanel>
+  <Border Background="{DynamicResource Panel}" CornerRadius="12" Padding="16" DockPanel.Dock="Top" Margin="0,0,0,14">
+   <StackPanel>
+    <TextBlock Name="Snapshot" FontWeight="SemiBold" TextWrapping="Wrap"/>
+    <DockPanel Margin="0,12,0,0">
+     <Button DockPanel.Dock="Right" Content="保存为预设" Click="Save"/>
+     <TextBox Name="Label" Padding="8" Margin="0,0,10,0" ToolTip="输入新名称，也可选择已有预设后覆盖"/>
+    </DockPanel>
+   </StackPanel>
+  </Border>
+  <ListBox Name="Items" SelectionChanged="Selected" BorderThickness="0" HorizontalContentAlignment="Stretch">
+   <ListBox.ItemTemplate><DataTemplate><StackPanel Margin="9,6">
+    <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
+    <TextBlock Text="{Binding Details}" Foreground="{DynamicResource Muted}" Margin="0,4,0,0"/>
+   </StackPanel></DataTemplate></ListBox.ItemTemplate>
+  </ListBox>
+ </DockPanel>
+</Window>
